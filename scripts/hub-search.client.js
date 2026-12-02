@@ -112,7 +112,7 @@
         html += '<div class="res-parts">';
         r.parts.forEach(function(x){
           var p = x.p, lab = (p.n ? m.un + ' ' + p.n : '') + (p.h ? (p.n ? ' · ' : '') + esc(p.h) : '');
-          html += '<a class="res-p" href="' + esc(m.u) + (p.n ? '#p=' + p.n : '') + '">' + (lab ? '<span class="res-pl">' + lab + '</span>' : '') + '<span class="res-s">' + snippet(p, toks) + '</span></a>';
+          html += '<a class="res-p" href="' + esc(m.u) + (p.n ? (m.hp || '#p=') + p.n : '') + '">' + (lab ? '<span class="res-pl">' + lab + '</span>' : '') + '<span class="res-s">' + snippet(p, toks) + '</span></a>';
         });
         if (r.total > r.parts.length) html += '<span class="res-more">+ ' + (r.total - r.parts.length) + (r.total - r.parts.length === 1 ? ' outro trecho' : ' outros trechos') + ' neste material</span>';
         html += '</div>';

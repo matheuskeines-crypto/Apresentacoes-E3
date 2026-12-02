@@ -18,6 +18,10 @@ header img{height:54px;margin-bottom:18px;filter:drop-shadow(0 0 22px rgba(255,9
 h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.8rem,4.5vw,2.8rem);letter-spacing:-.03em}
 h1 span{color:var(--o)}
 .sub{color:rgba(255,255,255,.5);margin-top:10px;font-size:1.02rem}
+.notice{display:flex;align-items:center;gap:14px;margin:0 0 34px;padding:14px 18px;border:1px solid rgba(255,95,31,.35);border-left:3px solid var(--o);border-radius:12px;background:rgba(255,95,31,.07)}
+.notice-k{flex:0 0 auto;font-size:.7rem;font-weight:800;letter-spacing:.12em;color:var(--o)}
+.notice p{font-size:.98rem;color:rgba(255,255,255,.88);line-height:1.45}
+@media(max-width:600px){.notice{flex-direction:column;align-items:flex-start;gap:6px}}
 .k-wrap{margin-bottom:34px}
 .k-head h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.4rem;letter-spacing:-.02em}
 .k-sub{color:rgba(255,255,255,.45);font-size:.88rem;margin-top:4px;margin-bottom:16px}
@@ -62,6 +66,11 @@ h1 span{color:var(--o)}
     <p class="sub">Capacitação interna e plataformas de curso — acessos e credenciais do time.</p>
   </header>
 
+  <div class="notice">
+    <span class="notice-k">PARA QUE SERVE</span>
+    <p>Tudo o que está em Cursos serve para a equipe da E3 treinar melhor o cliente.</p>
+  </div>
+
   <div class="k-wrap">
     <div class="k-head">
       <h2>Comercial Interno</h2>
@@ -79,6 +88,16 @@ h1 span{color:var(--o)}
     </div>
     <div class="k-grid">
       <a href="https://metodocpp.lovable.app/" target="_blank" rel="noopener"><span class="mt">Metodologia CPP</span><span class="ms">Site · método da E3</span></a>
+    </div>
+  </div>
+
+  <div class="k-wrap">
+    <div class="k-head">
+      <h2>Guias</h2>
+      <p class="k-sub">Material de apoio em PDF para o squad conduzir cada etapa com o cliente.</p>
+    </div>
+    <div class="k-grid">
+      <a href="./guia-onboarding-e3.pdf" target="_blank" rel="noopener"><span class="mt">Guia de Onboarding</span><span class="ms">PDF · 9 páginas · do formulário ao kickoff</span></a>
     </div>
   </div>
 

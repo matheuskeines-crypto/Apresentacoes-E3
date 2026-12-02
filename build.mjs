@@ -1001,6 +1001,9 @@ const searchEntries = [
   ...PRODUCTS.flatMap((p) => p.links.map((l) => ({ title: l.label, sub: l.sub, group: p.name, kind: l.kind, href: l.href }))),
   ...KNOWLEDGE.map((k) => ({ title: k.label, sub: k.sub, group: "Conhecimento", kind: k.kind, href: k.href,
     crawl: !["./trilhas/index.html", "./materiais-pdf/index.html"].includes(k.href) })),
+  { title: "Guia de Onboarding", sub: "PDF · do formulário ao kickoff", group: "Cursos", kind: "doc",
+    href: "./cursos/guia-onboarding-e3.pdf", hashPrefix: "#page=",
+    pages: JSON.parse(readFileSync(join(__dirname, "assets", "pdf", "guia-onboarding-e3.pages.json"), "utf8")) },
   ...discover(distRoot, "tese-", "Materiais sobre Teses", "folder"),
   ...discover(distRoot, "trilha-", "Trilhas de Desenvolvimento", "trail"),
 ];

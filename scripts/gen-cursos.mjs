@@ -1,5 +1,5 @@
 // Gera o hub "Cursos" (comercial interno + plataformas externas com acesso), mesmo design system do índice.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -18,6 +18,13 @@ const INTERNOS = [
    Adicionar outra metodologia: inclua um item no array abaixo.  */
 const METODOLOGIA = [
   { label: "Metodologia CPP", sub: "Site · método da E3", href: "https://metodocpp.lovable.app/" },
+];
+
+/* ─────────────────────────────── guias (PDF) ───────────────────────────────
+   Adicionar um guia: coloque o PDF em assets/pdf/, inclua um item abaixo e, para a busca achar o
+   conteúdo, registre o texto das páginas em build.mjs (searchEntries).  */
+const GUIAS = [
+  { label: "Guia de Onboarding", sub: "PDF · 9 páginas · do formulário ao kickoff", file: "guia-onboarding-e3.pdf" },
 ];
 
 /* ─────────────────────────────── apresentações (vídeo) ───────────────────────────────
@@ -67,6 +74,8 @@ const internosHTML = INTERNOS.map((l) => l.href
 
 const metodologiaHTML = METODOLOGIA.map((l) => `<a href="${l.href}" target="_blank" rel="noopener"><span class="mt">${l.label}</span><span class="ms">${l.sub}</span></a>`).join("\n      ");
 
+const guiasHTML = GUIAS.map((g) => `<a href="./${g.file}" target="_blank" rel="noopener"><span class="mt">${g.label}</span><span class="ms">${g.sub}</span></a>`).join("\n      ");
+
 const apresentacoesHTML = APRESENTACOES.map((l) => `<a href="${l.href}" target="_blank" rel="noopener"><span class="mt">${l.label}</span><span class="ms">${l.sub}</span></a>`).join("\n      ");
 
 const plataformasHTML = PLATAFORMAS.map((p) => `<details class="course">
@@ -101,6 +110,10 @@ header img{height:54px;margin-bottom:18px;filter:drop-shadow(0 0 22px rgba(255,9
 h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.8rem,4.5vw,2.8rem);letter-spacing:-.03em}
 h1 span{color:var(--o)}
 .sub{color:rgba(255,255,255,.5);margin-top:10px;font-size:1.02rem}
+.notice{display:flex;align-items:center;gap:14px;margin:0 0 34px;padding:14px 18px;border:1px solid rgba(255,95,31,.35);border-left:3px solid var(--o);border-radius:12px;background:rgba(255,95,31,.07)}
+.notice-k{flex:0 0 auto;font-size:.7rem;font-weight:800;letter-spacing:.12em;color:var(--o)}
+.notice p{font-size:.98rem;color:rgba(255,255,255,.88);line-height:1.45}
+@media(max-width:600px){.notice{flex-direction:column;align-items:flex-start;gap:6px}}
 .k-wrap{margin-bottom:34px}
 .k-head h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.4rem;letter-spacing:-.02em}
 .k-sub{color:rgba(255,255,255,.45);font-size:.88rem;margin-top:4px;margin-bottom:16px}
@@ -145,6 +158,11 @@ h1 span{color:var(--o)}
     <p class="sub">Capacitação interna e plataformas de curso — acessos e credenciais do time.</p>
   </header>
 
+  <div class="notice">
+    <span class="notice-k">PARA QUE SERVE</span>
+    <p>Tudo o que está em Cursos serve para a equipe da E3 treinar melhor o cliente.</p>
+  </div>
+
   <div class="k-wrap">
     <div class="k-head">
       <h2>Comercial Interno</h2>
@@ -162,6 +180,16 @@ h1 span{color:var(--o)}
     </div>
     <div class="k-grid">
       ${metodologiaHTML}
+    </div>
+  </div>
+
+  <div class="k-wrap">
+    <div class="k-head">
+      <h2>Guias</h2>
+      <p class="k-sub">Material de apoio em PDF para o squad conduzir cada etapa com o cliente.</p>
+    </div>
+    <div class="k-grid">
+      ${guiasHTML}
     </div>
   </div>
 
@@ -217,4 +245,6 @@ function fallbackCopy(text, cb){
 const outPath = join(distRoot, "cursos", "index.html");
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, html, "utf8");
+const pdfSrc = fileURLToPath(new URL("../assets/pdf", import.meta.url));
+for (const g of GUIAS) copyFileSync(join(pdfSrc, g.file), join(dirname(outPath), g.file));
 console.log("cursos (hub):", outPath, "·", INTERNOS.length, "internos ·", APRESENTACOES.length, "apresentações ·", PLATAFORMAS.length, "plataformas");

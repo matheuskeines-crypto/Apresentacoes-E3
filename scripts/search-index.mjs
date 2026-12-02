@@ -51,12 +51,15 @@ export function buildSearchIndex(distRoot, entries) {
     }
     let p = [], un = "Página";
     const file = e.href.startsWith("./") ? join(distRoot, e.href.slice(2)) : null;
-    if (e.crawl !== false && file && existsSync(file)) {
+    if (e.pages) {
+      // PDF: o texto por página vem pré-extraído (a build da Vercel não lê PDF)
+      p = e.pages.filter((pg) => pg.t).map((pg) => ({ n: pg.n, h: pg.h || "", t: pg.t }));
+    } else if (e.crawl !== false && file && existsSync(file)) {
       const html = readFileSync(file, "utf8");
       p = partsOf(html);
       un = /<section\b[^>]*class="slide\b/.test(html) ? "Slide" : "Página";
     }
-    byHref.set(e.href, { t: e.title, s: e.sub || "", g: e.group, k: e.kind, u: e.href, un, p });
+    byHref.set(e.href, { t: e.title, s: e.sub || "", g: e.group, k: e.kind, u: e.href, un, p, ...(e.hashPrefix ? { hp: e.hashPrefix } : {}) });
   }
   const index = [...byHref.values()];
   writeFileSync(join(distRoot, "search-index.js"), "window.__SEARCH=" + JSON.stringify(index) + ";", "utf8");
