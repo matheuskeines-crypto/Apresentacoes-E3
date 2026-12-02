@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { GUIAS } from "./guias.mjs";
 
 const LOGO_B64_PATH = new URL("../logo_e3.b64", import.meta.url);
 const LOGO = readFileSync(LOGO_B64_PATH, "utf8").trim();
@@ -18,13 +19,6 @@ const INTERNOS = [
    Adicionar outra metodologia: inclua um item no array abaixo.  */
 const METODOLOGIA = [
   { label: "Metodologia CPP", sub: "Site · método da E3", href: "https://metodocpp.lovable.app/" },
-];
-
-/* ─────────────────────────────── guias (PDF) ───────────────────────────────
-   Adicionar um guia: coloque o PDF em assets/pdf/, inclua um item abaixo e, para a busca achar o
-   conteúdo, registre o texto das páginas em build.mjs (searchEntries).  */
-const GUIAS = [
-  { label: "Guia de Onboarding", sub: "PDF · 9 páginas · do formulário ao kickoff", file: "guia-onboarding-e3.pdf" },
 ];
 
 /* ─────────────────────────────── apresentações (vídeo) ───────────────────────────────
