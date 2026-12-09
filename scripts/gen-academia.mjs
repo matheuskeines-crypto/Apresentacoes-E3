@@ -1,7 +1,7 @@
 // Gera a Academia E3 (dist/academia/index.html): integração de quem chega na E3 Company.
 // 8 módulos com vídeo (ou roteiro para gravar), apresentações e quiz; o progresso fica salvo no navegador de cada pessoa (localStorage "e3-academia-v1").
-// Editar conteúdo: altere o array MODULOS abaixo. Blocos marcados com PROP() são propostas
-// que a liderança ainda precisa validar; troque o texto e remova o PROP() quando estiver aprovado.
+// Editar conteúdo: altere o array MODULOS abaixo. PROP(html, "rótulo") marca um bloco ainda em validação;
+// sem rótulo, o bloco já foi aprovado e aparece como texto normal.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,7 +13,9 @@ const distRoot = fileURLToPath(new URL("../dist", import.meta.url));
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /* ─── componentes de conteúdo ─── */
-const PROP = (html, k = "Proposta · validar com a liderança") => `<div class="prop"><span class="prop-k">${k}</span>${html}</div>`;
+/* PROP(html, rótulo): bloco ainda em validação, com o rótulo amarelo.
+   PROP(html) sem rótulo: conteúdo já aprovado pela liderança (2026-12-09), aparece como texto normal. */
+const PROP = (html, k) => (k ? `<div class="prop"><span class="prop-k">${k}</span>${html}</div>` : html);
 const P = (t) => `<p>${t}</p>`;
 const H = (t) => `<h3>${t}</h3>`;
 const LIST = (items) => `<ul class="lst">${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
@@ -134,7 +136,7 @@ const MODULOS = [
         ["Quinta", "Briefing semanal", "Registro do que foi feito e do que vem para cada cliente."],
         ["Sexta", "BSC", "Planilha de acompanhamento semanal atualizada."],
         ["A cada 15 dias", "Retrospectiva", "O que funcionou, o que travou e uma mudança para testar. É melhoria do time, não cobrança."],
-      ]), "Rotina de squad · confirmar se vale para todos os squads"),
+      ])),
       PROP(LIST([
         "<b>Falamos claro com o cliente:</b> cada mensagem diz o que foi feito e qual é o próximo passo.",
         "<b>Assumimos o erro rápido:</b> problema escondido vira crise; problema avisado vira plano.",
@@ -332,7 +334,7 @@ const MODULOS = [
       PROP(CARDS([
         ["Pode", "Conteúdo informativo e educativo; anúncio pago (impulsionamento); apresentar áreas de atuação; explicar direitos de forma geral.", "✓"],
         ["Não pode", "Prometer resultado; mercantilizar a advocacia; falar de valores, gratuidade, descontos ou forma de pagamento como apelo; ostentação; captação indevida de clientela.", "✕"],
-      ]), "Resumo interno · validar com o jurídico"),
+      ])),
       NOTE("Na dúvida sobre um texto do advogado, não reescreva por conta própria: mantenha as palavras dele e sinalize o risco ao Account Manager."),
       H("Teses: o “produto” do escritório"),
       P("Tese é o tipo de causa que o escritório quer atrair (ex.: aposentadoria por invalidez, revisão de juros de financiamento, reajuste abusivo de plano de saúde). Cada tese tem um público, uma dor e um custo por lead diferentes."),
