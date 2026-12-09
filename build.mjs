@@ -869,6 +869,16 @@ const COMERCIAL_KNOW = [
   { label: "Metodologia CPP", sub: "Canais, Produtos e Processo", kind: "site", href: "https://metodocpp.lovable.app/" },
 ];
 
+/* Tráfego: criativos validados (pasta no Drive alimentada pelo time) e formação do gestor de tráfego. */
+const TRAFEGO = [
+  { label: "Criativos validados", sub: "Pasta no Google Drive, separada por tese", kind: "folder", tile: "Google Drive", href: "./criativos-validados/index.html" },
+  { label: "Meta · Biblioteca de Anúncios", sub: "Facebook e Instagram. Mostra os anúncios ativos de qualquer página.", kind: "link", lib: "Meta", href: "https://www.facebook.com/ads/library/" },
+  { label: "Google · Central de Transparência", sub: "Anúncios de Pesquisa e YouTube por anunciante.", kind: "link", lib: "Google", href: "https://adstransparency.google.com/?region=BR" },
+  { label: "Gestor de Tráfego", sub: "Trilha de 90 dias", kind: "trail", href: "./trilha-gestor-trafego/index.html" },
+  { label: "Auditoria de Mídia Paga", sub: "Funil, vídeos e campanhas", kind: "deck", href: "./auditoria-midia-paga-estruturacao/index.html" },
+  { label: "Auditoria Criativa", sub: "Diagnóstico criativo do Instagram", kind: "deck", href: "./auditoria-criativa/index.html" },
+];
+
 /* Começo: integração de quem chega (Academia) + formação por função (trilhas). */
 const ACADEMIA = { label: "Academia E3", sub: "Integração em 8 módulos: empresa, cultura, estrutura, produtos, jornada do cliente, ferramentas, ética e glossário.", kind: "course", href: "./academia/index.html" };
 const TRILHAS = [
@@ -917,7 +927,7 @@ const LINKS = [
 ];
 const TESES = discover(distRoot, "tese-", "", "folder").map((t) => ({ ...t, slug: t.href.split("/")[1] }))
   .sort((x, y) => x.title.localeCompare(y.title, "pt-BR", { ignorePunctuation: true }));
-writeFileSync(join(distRoot, "index.html"), hubHTML({ LOGO_URI, HUB_ICONS, HUB_SEARCH_JS, PRODUCTS, COMERCIAL, COMERCIAL_KNOW,
+writeFileSync(join(distRoot, "index.html"), hubHTML({ LOGO_URI, HUB_ICONS, HUB_SEARCH_JS, PRODUCTS, COMERCIAL, COMERCIAL_KNOW, TRAFEGO,
   ACADEMIA, TRILHAS, GUIAS, TESES, MODULOS: ACADEMIA_MODULOS, CURSOS, LINKS }), "utf8");
 
 /* Índice de busca de texto completo: tudo o que é acessível a partir do Hub
@@ -927,6 +937,7 @@ const searchEntries = [
   { title: ACADEMIA.label, sub: "Integração · 8 módulos", group: "Comece aqui", kind: ACADEMIA.kind, href: ACADEMIA.href },
   ...TRILHAS.map((k) => ({ title: k.label, sub: k.sub, group: "Comece aqui", kind: k.kind, href: k.href })),
   ...[...COMERCIAL, ...COMERCIAL_KNOW].map((k) => ({ title: k.label, sub: k.sub, group: "Comercial", kind: k.kind, href: k.href })),
+  ...TRAFEGO.filter((k) => k.tile || k.lib).map((k) => ({ title: k.label, sub: k.sub, group: "Tráfego", kind: k.kind, href: k.href })),
   ...KNOWLEDGE.map((k) => ({ title: k.label, sub: k.sub, group: "Biblioteca", kind: k.kind, href: k.href,
     crawl: !["./trilhas/index.html", "./materiais-pdf/index.html"].includes(k.href) })),
   ...GUIAS.map((g) => ({ title: g.label, sub: g.sub, group: "Cursos", kind: "doc",
