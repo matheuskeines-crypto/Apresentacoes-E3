@@ -74,7 +74,7 @@ export function discover(distRoot, prefix, group, kind) {
     .map((d) => {
       const html = readFileSync(join(distRoot, d.name, "index.html"), "utf8");
       const title = decode((html.match(/<title>([^<]*)<\/title>/i) || [, d.name])[1])
-        .replace(/\s*[·—]\s*E3 Digital\s*$/i, "").trim();
+        .replace(/\s*[·—]\s*E3 Company\s*$/i, "").trim();
       return { title, sub: "", group, kind, href: `./${d.name}/index.html` };
     });
 }

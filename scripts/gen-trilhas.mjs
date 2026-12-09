@@ -87,7 +87,7 @@ function buildAccount() {
       <span class="pill">2 A 3H POR SEMANA</span><span class="pill">3 CHECKPOINTS</span><span class="pill">CERTIFICAÇÃO INTERNA</span>
     </div>
     <div class="cov-rule"></div>
-    <p class="cov-foot">E3 Digital · o hub de marketing e vendas para advogados</p>
+    <p class="cov-foot">E3 Company · o hub de marketing e vendas para advogados</p>
   `, { cover: true }));
 
   /* — VISÃO DA FUNÇÃO — */
@@ -561,12 +561,12 @@ function buildAccount() {
   `));
 
   const html = shell({
-    title: "Trilha de Desenvolvimento — Account Manager · E3 Digital",
+    title: "Trilha de Desenvolvimento — Account Manager · E3 Company",
     navTitle: "Trilha de Desenvolvimento · Account",
     logoUri: LOGO_URI,
     pages: P,
     pdfHref: "./trilha-account.pdf",
-    pdfName: "Trilha de Desenvolvimento - Account - E3 Digital.pdf",
+    pdfName: "Trilha de Desenvolvimento - Account - E3 Company.pdf",
   });
   const outDir = join(distRoot, "trilha-account");
   mkdirSync(outDir, { recursive: true });
@@ -621,7 +621,7 @@ function buildGestorProjetos() {
       <span class="pill">2 A 3H POR SEMANA</span><span class="pill">3 CHECKPOINTS</span><span class="pill">CERTIFICAÇÃO INTERNA</span>
     </div>
     <div class="cov-rule"></div>
-    <p class="cov-foot">E3 Digital · o hub de marketing e vendas para advogados</p>
+    <p class="cov-foot">E3 Company · o hub de marketing e vendas para advogados</p>
   `, { cover: true }));
 
   /* — VISÃO DA FUNÇÃO — */
@@ -1121,12 +1121,12 @@ function buildGestorProjetos() {
   `));
 
   const html = shell({
-    title: "Trilha de Desenvolvimento — Gestor de Projetos · E3 Digital",
+    title: "Trilha de Desenvolvimento — Gestor de Projetos · E3 Company",
     navTitle: "Trilha de Desenvolvimento · Gestor de Projetos",
     logoUri: LOGO_URI,
     pages: P,
     pdfHref: "./trilha-gestor-projetos.pdf",
-    pdfName: "Trilha de Desenvolvimento - Gestor de Projetos - E3 Digital.pdf",
+    pdfName: "Trilha de Desenvolvimento - Gestor de Projetos - E3 Company.pdf",
   });
   const outDir = join(distRoot, "trilha-gestor-projetos");
   mkdirSync(outDir, { recursive: true });
@@ -1178,7 +1178,7 @@ function buildGestorTrafego() {
       <span class="pill">2 A 3H POR SEMANA</span><span class="pill">3 CHECKPOINTS</span><span class="pill">CERTIFICAÇÃO INTERNA</span>
     </div>
     <div class="cov-rule"></div>
-    <p class="cov-foot">E3 Digital · o hub de marketing e vendas para advogados</p>
+    <p class="cov-foot">E3 Company · o hub de marketing e vendas para advogados</p>
   `, { cover: true }));
 
   /* — VISÃO DA FUNÇÃO — */
@@ -1640,12 +1640,12 @@ function buildGestorTrafego() {
   `));
 
   const html = shell({
-    title: "Trilha de Desenvolvimento — Gestor de Tráfego · E3 Digital",
+    title: "Trilha de Desenvolvimento — Gestor de Tráfego · E3 Company",
     navTitle: "Trilha de Desenvolvimento · Gestor de Tráfego",
     logoUri: LOGO_URI,
     pages: P,
     pdfHref: "./trilha-gestor-trafego.pdf",
-    pdfName: "Trilha de Desenvolvimento - Gestor de Trafego - E3 Digital.pdf",
+    pdfName: "Trilha de Desenvolvimento - Gestor de Trafego - E3 Company.pdf",
   });
   const outDir = join(distRoot, "trilha-gestor-trafego");
   mkdirSync(outDir, { recursive: true });

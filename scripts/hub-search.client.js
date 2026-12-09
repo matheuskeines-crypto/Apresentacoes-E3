@@ -4,9 +4,9 @@
   var ARROW = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
   var q = document.getElementById('q'), kbd = document.getElementById('kbd');
   var results = document.getElementById('results');
-  var normal = [document.querySelector('.hero'), document.getElementById('conhecimento'), document.getElementById('produtos')];
-  var pills = [].slice.call(document.querySelectorAll('.pill'));
-  var cards = [].slice.call(document.querySelectorAll('.pcard'));
+  var normal = [document.getElementById('views')];
+  var pills = [].slice.call(document.querySelectorAll('#produtos .pill'));
+  var cards = [].slice.call(document.querySelectorAll('#produtos .pcard'));
   var filter = 'all', DATA = null, waiting = null, timer = null;
   if (!/Mac|iPhone|iPad/.test(navigator.platform)) kbd.textContent = 'Ctrl K';
 
@@ -128,7 +128,7 @@
     normal.forEach(function(el){ if (el) el.classList.toggle('hide', on); });
   }
   function persist(term){
-    try { history.replaceState(null, '', term ? '#q=' + encodeURIComponent(term) : location.pathname + location.search); } catch (e) {}
+    try { history.replaceState(null, '', term ? '#q=' + encodeURIComponent(term) : location.pathname + location.search + (window.__hubRoute || '')); } catch (e) {}
   }
   function apply(){
     var term = q.value.trim();
@@ -152,6 +152,7 @@
     filter = p.dataset.f; pills.forEach(function(x){ x.classList.toggle('on', x === p); }); applyFilter();
   }); });
 
+  window.__hubClearSearch = function(){ if (q.value) { q.value = ''; show(false); } };
   q.addEventListener('focus', function(){ load(function(){}); });
   q.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(apply, 90); });
   document.addEventListener('keydown', function(e){

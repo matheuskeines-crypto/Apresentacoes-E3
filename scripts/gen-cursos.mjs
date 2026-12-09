@@ -27,7 +27,7 @@ const APRESENTACOES = [
   { label: "Apresentação do Minutta CRM", sub: "Playlist · YouTube", href: "https://www.youtube.com/playlist?list=PLCPZCnpqB0nA" },
 ];
 
-/* ─────────────────────────────── plataformas externas (link + login) ───────────────────────────────
+/* ─────────────────────────────── plataformas externas (link; credenciais fora do repositório) ───────────────────────────────
    Adicionar uma nova plataforma: inclua um item no array abaixo.  */
 const PLATAFORMAS = [
   {
@@ -35,24 +35,18 @@ const PLATAFORMAS = [
     plataforma: "Universo Subido",
     dominio: "subido.com.br",
     link: "https://www.subido.com.br/ptBR/login?callbackUrl=%2F",
-    login: "pauloa.caetano@gmail.com",
-    senha: "Symon8001@",
   },
   {
     curso: "Google Ads",
     plataforma: "Login — Adriano Gianini",
     dominio: "alunos.adrianogianini.com.br",
     link: "https://alunos.adrianogianini.com.br/login",
-    login: "pauloa.caetano@gmail.com",
-    senha: "Digital2025",
   },
   {
     curso: "ClickUp",
     plataforma: "Members — Área de Membros",
     dominio: "portal.bravy.com.br",
     link: "https://portal.bravy.com.br/",
-    login: "operacionale3digital@gmail.com",
-    senha: "E3Digital2002",
   },
 ];
 
@@ -79,15 +73,14 @@ const plataformasHTML = PLATAFORMAS.map((p) => `<details class="course">
         </summary>
         <div class="course-body">
           <div class="course-row"><span class="cl">Link</span><a class="cv link" href="${p.link}" target="_blank" rel="noopener">${p.link}</a>${copyBtn(p.link)}</div>
-          <div class="course-row"><span class="cl">Login</span><span class="cv">${p.login}</span>${copyBtn(p.login)}</div>
-          <div class="course-row"><span class="cl">Senha</span><span class="cv">${p.senha}</span>${copyBtn(p.senha)}</div>
+          <div class="course-row"><span class="cl">Acesso</span><span class="cv">Login e senha com o seu líder ou o operacional (não ficam no Hub, que é público).</span></div>
         </div>
       </details>`).join("\n      ");
 
 const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Cursos — E3 Digital</title>
+<title>Cursos — E3 Company</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--o:#FF5F1F;--o2:#FF3300}
@@ -149,7 +142,7 @@ h1 span{color:var(--o)}
     <a class="back" href="../index.html">&larr; Voltar ao índice</a>
     <img src="${LOGO_URI}" alt="E3"/>
     <h1>Cursos</h1>
-    <p class="sub">Capacitação interna e plataformas de curso — acessos e credenciais do time.</p>
+    <p class="sub">Capacitação interna e plataformas de curso — link de cada plataforma; o acesso você pede ao seu líder.</p>
   </header>
 
   <div class="notice">
@@ -200,7 +193,7 @@ h1 span{color:var(--o)}
   <div class="k-wrap">
     <div class="k-head">
       <h2>Plataformas de curso</h2>
-      <p class="k-sub">Clique para ver o link de acesso, login e senha de cada plataforma.</p>
+      <p class="k-sub">Clique para ver o link de cada plataforma. Login e senha: peça ao seu líder.</p>
     </div>
     <div class="courses">
       ${plataformasHTML}

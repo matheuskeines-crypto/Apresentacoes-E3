@@ -34,7 +34,7 @@ P.push(page(`
     <span class="pill">KPIS POR PLANO</span><span class="pill">CICLO DE 30 DIAS</span><span class="pill">RESPONSÁVEIS</span>
   </div>
   <div class="cov-rule"></div>
-  <p class="cov-foot">E3 Digital · o hub de marketing e vendas para advogados</p>
+  <p class="cov-foot">E3 Company · o hub de marketing e vendas para advogados</p>
 `, { cover: true }));
 
 /* — VISÃO GERAL — */
@@ -145,7 +145,7 @@ P.push(page(`
 `));
 
 const html = shell({
-  title: "Manual de Entrega — Assessoria Light &amp; Pro · E3 Digital",
+  title: "Manual de Entrega — Assessoria Light &amp; Pro · E3 Company",
   navTitle: "Manual de Entrega · Assessoria Light &amp; Pro",
   logoUri: LOGO_URI,
   pages: P,

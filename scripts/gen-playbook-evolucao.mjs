@@ -49,7 +49,7 @@ P.push(page(`
     <span class="pill">SQUAD DE ENTREGA</span><span class="pill">FUNÇÕES &amp; KPIS</span><span class="pill">SLA DEFINIDO</span>
   </div>
   <div class="cov-rule"></div>
-  <p class="cov-foot">E3 Digital · o hub de marketing e vendas para advogados</p>
+  <p class="cov-foot">E3 Company · o hub de marketing e vendas para advogados</p>
 `, { cover: true }));
 
 /* — VISÃO GERAL — */
@@ -244,7 +244,7 @@ P.push(page(`
 `));
 
 const html = shell({
-  title: "Playbook de Funções — Evolução Jurídica · E3 Digital",
+  title: "Playbook de Funções — Evolução Jurídica · E3 Company",
   navTitle: "Playbook de Funções · Evolução Jurídica",
   logoUri: LOGO_URI,
   pages: P,

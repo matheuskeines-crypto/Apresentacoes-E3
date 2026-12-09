@@ -213,7 +213,7 @@ function buildArea(area) {
     <p class="cov-sub">${area.subtitle}</p>
     <div class="pills">${area.pills.map((n) => `<span class="pill">${n.toUpperCase()}</span>`).join("")}</div>
     <div class="cov-rule"></div>
-    <p class="cov-foot">${area.teses.length} teses · faixa de CPL ${area.faixa} · E3 Digital</p>
+    <p class="cov-foot">${area.teses.length} teses · faixa de CPL ${area.faixa} · E3 Company</p>
   `, { cover: true }));
 
   const items = area.teses.map((t) => ({
@@ -229,7 +229,7 @@ function buildArea(area) {
 
   const plain = area.titulo.replace(/<[^>]+>/g, "");
   const html = shell({
-    title: `Material de Tese — ${plain} · E3 Digital`,
+    title: `Material de Tese — ${plain} · E3 Company`,
     navTitle: `Material de Tese · ${plain}`,
     logoUri: LOGO_URI,
     pages: P,
@@ -265,7 +265,7 @@ const cardsTeses = AREAS.map((a) =>
 const hubPage = ({ title, h1, sub, body }) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>${title} — E3 Digital</title>
+<title>${title} — E3 Company</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--o:#FF5F1F;--o2:#FF3300}

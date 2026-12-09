@@ -53,7 +53,7 @@ P.push(page(`
     <span class="pill">SQUAD DE PERFORMANCE</span><span class="pill">FUNÇÕES &amp; KPIS</span><span class="pill">SLA DEFINIDO</span>
   </div>
   <div class="cov-rule"></div>
-  <p class="cov-foot">E3 Digital · o hub de marketing e vendas para advogados</p>
+  <p class="cov-foot">E3 Company · o hub de marketing e vendas para advogados</p>
 `, { cover: true }));
 
 /* — VISÃO GERAL — */
@@ -342,7 +342,7 @@ P.push(page(`
 `));
 
 const html = shell({
-  title: "Playbook de Funções — Assessoria Light &amp; Pro · E3 Digital",
+  title: "Playbook de Funções — Assessoria Light &amp; Pro · E3 Company",
   navTitle: "Playbook de Funções · Assessoria Light &amp; Pro",
   logoUri: LOGO_URI,
   pages: P,
