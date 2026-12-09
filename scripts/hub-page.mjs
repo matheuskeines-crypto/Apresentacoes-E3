@@ -87,7 +87,7 @@ export function hubHTML({ LOGO_URI, HUB_ICONS, HUB_SEARCH_JS, PRODUCTS, COMERCIA
             { label: "Onboarding · Assessoria", sub: "Deck do kickoff com o cliente", kind: "deck", href: "./onboarding-assessoria/index.html" },
             { label: GUIAS[0].label, sub: GUIAS[0].sub, kind: "doc", href: `./cursos/${GUIAS[0].file}` },
             { label: "Materiais sobre Teses", sub: `${TESES.length} áreas, com régua de CPL`, kind: "folder", href: "#/biblioteca" },
-            { label: "Treinamento Comercial", sub: "Funil, indicação e calculadora", kind: "deck", href: "./treinamento-comercial/index.html" },
+            { label: "Treinamento Comercial", sub: "Interativo, com raio-X, scripts e diagnóstico", kind: "deck", href: "./treinamento-comercial/index.html" },
           ].map(item).join("\n          ")}
         </div>
       </div>
