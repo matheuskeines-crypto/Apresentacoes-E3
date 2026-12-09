@@ -31,7 +31,7 @@ const LINKS = (items) => `<div class="links">${items.map(([l, h]) => `<a href="$
             capa = ID de um vídeo para a imagem de capa (playlists não têm capa própria).
    extras:  lista de vídeos complementares, no mesmo formato.
    roteiro: { d, quem, formato, topicos: [[tempo, título, o que falar]] }
-            Enquanto o módulo não tem "video", aparece o card "Vídeo a gravar" com este roteiro.
+            Guia interno para quem for gravar: não aparece na página.
             Gravou? Suba no YouTube como "não listado", copie o ID (o trecho depois de watch?v=)
             e preencha video: { yt: "ID", capa: "ID", t: "título", d: "4 min" }.
    ver:     [[título, legenda, link, imagem]] — apresentações e materiais mostrados com capa. */
@@ -53,10 +53,11 @@ const ROTEIRO = (r) => `<div class="todo">
           </details>
         </div>`;
 const ASSISTA = (m) => {
-  if (!m.video && !m.roteiro && !m.extras) return "";
-  const main = m.video ? YT(m.video) : m.roteiro ? ROTEIRO(m.roteiro) : "";
-  const ext = (m.extras || []).map((v) => `<div class="vx"><span class="vx-k">Complementar</span>${YT(v)}</div>`).join("");
-  return `<div class="assista"><p class="as-k">Assista</p>${main}${ext ? `<div class="vxs">${ext}</div>` : ""}</div>`;
+  /* o roteiro (m.roteiro) fica só aqui no código, como guia de gravação; a página mostra apenas vídeos prontos */
+  if (!m.video && !m.extras) return "";
+  const main = m.video ? YT(m.video) : "";
+  const ext = (m.extras || []).map((v) => m.video ? `<div class="vx"><span class="vx-k">Complementar</span>${YT(v)}</div>` : YT(v)).join("");
+  return `<div class="assista"><p class="as-k">Assista</p>${main}${ext && main ? `<div class="vxs">${ext}</div>` : ext}</div>`;
 };
 const VER = (items) => `<div class="ver"><p class="as-k">Veja a apresentação</p><div class="ver-g">${items.map(([t, d, h, img]) => `<a class="vc" href="${h}"><img src="${img}" alt="" loading="lazy"/><span class="vc-t">${esc(t)}</span><span class="vc-s">${esc(d)}</span></a>`).join("")}</div></div>`;
 const DECK = (slug) => `./thumbs/deck-${slug}.png`;
@@ -586,7 +587,7 @@ footer{position:relative;z-index:2;text-align:center;color:rgba(255,255,255,.3);
     <h1>Academia <span>E3</span></h1>
     <p>Bem-vindo à E3 Company. Em cerca de ${Math.round(totalMin / 10) * 10} minutos você entende a empresa, a cultura, quem faz o quê, os produtos, a jornada do cliente, as ferramentas e as regras da advocacia. No fim, escolhe a trilha de 90 dias da sua função.</p>
     <div class="how">
-      <div><b>1 · Assista e leia</b>Na ordem: o vídeo do módulo e depois o texto, de 6 a 15 minutos cada.</div>
+      <div><b>1 · Leia o módulo</b>Na ordem, de 6 a 15 minutos cada. Quando houver vídeo, assista antes.</div>
       <div><b>2 · Faça o quiz</b>Três perguntas. Acertou as três, o módulo fica concluído.</div>
       <div><b>3 · Siga para a sua trilha</b>Account, Projetos ou Tráfego, com o seu líder.</div>
     </div>
