@@ -864,7 +864,7 @@ const COMERCIAL = [
   { label: "Proposta · Estruturação de Instagram", sub: "Página da proposta", kind: "site", href: "./proposta-estruturacao-instagram/index.html" },
 ];
 const COMERCIAL_KNOW = [
-  { label: "Treinamento Comercial", sub: "Funil, indicação e calculadora · interno", kind: "deck", href: "./treinamento-comercial/index.html" },
+  { label: "Treinamento Comercial", sub: "Interativo, com raio-X, scripts e diagnóstico", kind: "deck", href: "./treinamento-comercial/index.html" },
   CONSULTORIA_COMERCIAL,
   { label: "Metodologia CPP", sub: "Canais, Produtos e Processo", kind: "site", href: "https://metodocpp.lovable.app/" },
 ];
