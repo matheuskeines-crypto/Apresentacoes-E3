@@ -11,6 +11,7 @@ const NAV_ICONS = {
   aprender: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
   produtos: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><line x1="12" y1="13" x2="12" y2="21"/>',
   comercial: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
+  trafego: '<polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/>',
   biblioteca: '<path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M19 17v4H6"/>',
   search: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
 };
@@ -42,7 +43,7 @@ const TRILHA_INFO = {
   "./trilha-gestor-trafego/index.html": { d: "Campanhas, criativos, otimização e análise de funil.", img: "./trilhas/thumbs/trilha-gestor-trafego.png" },
 };
 
-export function hubHTML({ LOGO_URI, HUB_ICONS, HUB_SEARCH_JS, PRODUCTS, COMERCIAL, COMERCIAL_KNOW, ACADEMIA, TRILHAS, GUIAS, TESES, MODULOS, CURSOS, LINKS }) {
+export function hubHTML({ LOGO_URI, HUB_ICONS, HUB_SEARCH_JS, PRODUCTS, COMERCIAL, COMERCIAL_KNOW, TRAFEGO, ACADEMIA, TRILHAS, GUIAS, TESES, MODULOS, CURSOS, LINKS }) {
   const ico = (k) => `<span class="ico ico-${k}">${svg(HUB_ICONS[k] || HUB_ICONS.doc)}</span>`;
   const item = (l) => `<a class="item" href="${l.href}"${ext(l.href)}>${ico(l.kind)}<span class="it-txt"><span class="it">${esc(l.label)}</span><span class="is">${esc(l.sub)}</span></span>${ARROW}</a>`;
 
@@ -68,7 +69,8 @@ export function hubHTML({ LOGO_URI, HUB_ICONS, HUB_SEARCH_JS, PRODUCTS, COMERCIA
       ${area("aprender", "01", "Aprender", "Academia de integração e a trilha de 90 dias da sua função.", `${MODULOS.length} módulos · ${trilhasFn.length} trilhas`)}
       ${area("produtos", "02", "Produtos", "Cada produto organizado da venda ao encerramento.", `${PRODUCTS.length} produtos · ${prodLinks} materiais`)}
       ${area("comercial", "03", "Comercial", "Propostas para a reunião de venda e capacitação comercial.", `${COMERCIAL.length} propostas · ${COMERCIAL_KNOW.length} materiais`)}
-      ${area("biblioteca", "04", "Biblioteca", "Teses por área, guias, cursos, formulários e links.", `${TESES.length} áreas de teses · ${GUIAS.length} guias`)}
+      ${area("trafego", "04", "Tráfego", "Criativos validados por tese e materiais do time de tráfego.", `${TRAFEGO.length} materiais`)}
+      ${area("biblioteca", "05", "Biblioteca", "Teses por área, guias, cursos, formulários e links.", `${TESES.length} áreas de teses · ${GUIAS.length} guias`)}
     </div>
     <div class="split">
       <div class="panel integ">
@@ -157,6 +159,65 @@ export function hubHTML({ LOGO_URI, HUB_ICONS, HUB_SEARCH_JS, PRODUCTS, COMERCIA
     </div>
   </section>`;
 
+  /* Objetivos de campanha do Meta, do jeito que usamos no nicho jurídico (base: Auditoria de Mídia Paga da Estruturação). */
+  const OBJETIVOS = [
+    { n: "Reconhecimento", e: "Topo", p: "Fazer o escritório ser visto e lembrado na região.", q: "Perfil novo, cidade nova ou área nova do escritório.", c: "Vídeo do advogado se apresentando e dizendo com quem trabalha.", m: "Alcance, frequência e CPM" },
+    { n: "Engajamento", e: "Topo e meio", p: "Criar conexão com conteúdo útil e formar público quente para o remarketing.", q: "Sempre que houver conteúdo bom rodando. Conversas no WhatsApp também podem sair daqui.", c: "Dica, explicação ou dúvida frequente da tese.", m: "Custo por visualização e por conversa" },
+    { n: "Tráfego", e: "Meio", p: "Levar a pessoa para o site, a landing page ou o perfil.", q: "Pouco. Costuma trazer clique barato e de baixa qualidade; prefira Leads.", c: "Chamada para ler um conteúdo ou conhecer o escritório.", m: "CPC e visualização da página" },
+    { n: "Leads", e: "Fundo", p: "Gerar contato: formulário instantâneo ou mensagem no WhatsApp. É a que enche o comercial.", q: "Principal campanha da maioria dos clientes.", c: "Anúncio direto, com convite para conversar sobre o caso.", m: "CPL e quantos leads viram consulta" },
+    { n: "Vendas", e: "Fundo", p: "Otimiza pela conversão que nós informamos ao Meta (por exemplo, lead qualificado ou contrato vindo do CRM).", q: "Só com pixel ou API de conversões funcionando e volume de eventos. Sem isso, fique em Leads.", c: "O mesmo de Leads, com oferta clara do próximo passo.", m: "Custo por conversão e CAC" },
+  ];
+  const EXTRAS = [
+    { n: "Remarketing", t: "Não é objetivo, é público", p: "Volta a aparecer para quem já viu o vídeo, interagiu ou chamou e não fechou. Funciona com bastidores e com como é o primeiro atendimento." },
+    { n: "Google Pesquisa", t: "Fora do Meta", p: "Aparece para quem já está procurando advogado no Google. Texto curto que responde à busca, com a área e a cidade." },
+  ];
+  const BIBLIOTECAS = TRAFEGO.filter((l) => l.lib);
+  const trafego = `<section class="view" data-view="trafego">
+    ${viewHead("Tráfego", `Tráfego para o <span class="grad">nicho jurídico</span>`, "Tudo de tráfego em um só lugar: como estruturamos as campanhas, onde buscar referência e os criativos que já performaram.")}
+    <nav class="jump">${["Estrutura de campanhas", "Criativos validados", "Biblioteca de anúncios", "Formação"].map((t, i) => `<a href="#b${i + 4}">${t}</a>`).join("")}</nav>
+
+    <div class="blk first" id="b4">
+      <div class="blk-h"><h2>Estrutura de campanhas</h2><p>Para que serve cada objetivo do Meta Ads no nicho jurídico.</p></div>
+      <div class="funil">
+        <div class="fz"><b>Topo · Descoberta</b><span>A pessoa ainda não sabe que tem um direito. Explique e desperte a atenção.</span></div>
+        <div class="fz"><b>Meio · Confiança</b><span>Já entende o problema e está avaliando. Mostre que sabe do assunto.</span></div>
+        <div class="fz"><b>Fundo · Decisão</b><span>Está pronta para agir. Convide para conversar, de forma clara e direta.</span></div>
+      </div>
+      <div class="objs">
+        ${OBJETIVOS.map((o) => `<article class="obj"><header><h3>${o.n}</h3><span class="tag">${o.e}</span></header>
+          <p class="o-p">${o.p}</p>
+          <dl><dt>Quando usar</dt><dd>${o.q}</dd><dt>Criativo</dt><dd>${o.c}</dd><dt>Olhe para</dt><dd>${o.m}</dd></dl></article>`).join("\n        ")}
+        ${EXTRAS.map((o) => `<article class="obj alt"><header><h3>${o.n}</h3><span class="tag">${o.t}</span></header><p class="o-p">${o.p}</p></article>`).join("\n        ")}
+      </div>
+      <p class="oab"><b>OAB:</b> anúncio de advocacia é informativo. Nada de promessa de resultado, preço como chamariz ou apelo de venda (Provimento 205/2021).</p>
+    </div>
+
+    <div class="blk" id="b5">
+      <div class="blk-h"><h2>Criativos validados</h2><p>Os que já performaram, separados por tese. Consulte antes de produzir um criativo novo.</p></div>
+      <div class="cgrid">
+        ${TRAFEGO.filter((l) => l.tile).map((l) => `<a class="ctile" href="${l.href}"${ext(l.href)}>${ARROW}<span class="c-k">${esc(l.tile)}</span><h3>${esc(l.label)}</h3><p class="c-s">${esc(l.sub)}</p></a>`).join("\n        ")}
+      </div>
+    </div>
+
+    <div class="blk" id="b6">
+      <div class="blk-h"><h2>Biblioteca de anúncios</h2><p>Onde ver o que outros escritórios estão anunciando, para se basear.</p></div>
+      <div class="cgrid">
+        ${BIBLIOTECAS.map((l) => `<a class="ctile" href="${l.href}"${ext(l.href)}>${ARROW}<span class="c-k">${esc(l.lib)}</span><h3>${esc(l.label)}</h3><p class="c-s">${esc(l.sub)}</p></a>`).join("\n        ")}
+      </div>
+      <ol class="steps">
+        <li><b>Filtre</b>País <i>Brasil</i> e categoria <i>Todos os anúncios</i>.</li>
+        <li><b>Busque pelo problema</b>Use o que o cliente digitaria: “benefício negado INSS”, “revisão da vida toda”, “demissão sem justa causa”, além de “advogado + área”.</li>
+        <li><b>Olhe o tempo no ar</b>Anúncio ativo há semanas é sinal de que está dando resultado. Abra e veja quantas versões ele tem.</li>
+        <li><b>Anote, não copie</b>Leve o gancho, o formato e o ângulo. O texto e o vídeo são sempre do nosso cliente.</li>
+      </ol>
+    </div>
+
+    <div class="blk" id="b7">
+      <div class="blk-h"><h2>Formação</h2><p>Para quem está entrando no time de tráfego.</p></div>
+      <div class="items cols3">${TRAFEGO.filter((l) => !l.tile && !l.lib).map(item).join("")}</div>
+    </div>
+  </section>`;
+
   const biblioteca = `<section class="view" data-view="biblioteca">
     ${viewHead("Biblioteca", `Consulta do <span class="grad">dia a dia</span>`, "Teses, guias, cursos, formulários e links. Para achar um trecho específico, use a busca no topo: ela lê o conteúdo de todos os materiais.")}
     <nav class="jump">${["Teses por área", "Guias", "Cursos", "Formulários e links"].map((t, i) => `<a href="#b${i}">${t}</a>`).join("")}</nav>
@@ -181,7 +242,7 @@ export function hubHTML({ LOGO_URI, HUB_ICONS, HUB_SEARCH_JS, PRODUCTS, COMERCIA
   </section>`;
 
   const NAV = [
-    ["inicio", "Início"], ["aprender", "Aprender"], ["produtos", "Produtos"], ["comercial", "Comercial"], ["biblioteca", "Biblioteca"],
+    ["inicio", "Início"], ["aprender", "Aprender"], ["produtos", "Produtos"], ["comercial", "Comercial"], ["trafego", "Tráfego"], ["biblioteca", "Biblioteca"],
   ];
   const navLink = ([id, t], cls) => `<a class="${cls}" data-nav="${id}" href="#/${id}">${svg(NAV_ICONS[id])}<span>${t}</span></a>`;
 
@@ -203,8 +264,9 @@ export function hubHTML({ LOGO_URI, HUB_ICONS, HUB_SEARCH_JS, PRODUCTS, COMERCIA
     <p class="ng">Trabalho</p>
     ${navLink(NAV[2], "nl")}
     ${navLink(NAV[3], "nl")}
-    <p class="ng">Consulta</p>
     ${navLink(NAV[4], "nl")}
+    <p class="ng">Consulta</p>
+    ${navLink(NAV[5], "nl")}
   </nav>
   <a class="sprog" href="#/aprender">
     <span class="sp-t">Academia E3 <b id="sN">0/${MODULOS.length}</b></span>
@@ -231,6 +293,7 @@ export function hubHTML({ LOGO_URI, HUB_ICONS, HUB_SEARCH_JS, PRODUCTS, COMERCIA
     ${produtos}
     ${PRODUCTS.map(prodView).join("\n    ")}
     ${comercial}
+    ${trafego}
     ${biblioteca}
     </div>
   </main>
@@ -244,7 +307,7 @@ export function hubHTML({ LOGO_URI, HUB_ICONS, HUB_SEARCH_JS, PRODUCTS, COMERCIA
 <script>
 ${HUB_SEARCH_JS}
 (function(){
-  var NAMES = { inicio: "Início", aprender: "Aprender", produtos: "Produtos", comercial: "Comercial", biblioteca: "Biblioteca" };
+  var NAMES = { inicio: "Início", aprender: "Aprender", produtos: "Produtos", comercial: "Comercial", trafego: "Tráfego", biblioteca: "Biblioteca" };
   var OLD = { comece: "aprender", produtos: "produtos", comercial: "comercial", biblioteca: "biblioteca", conhecimento: "biblioteca" };
   var views = [].slice.call(document.querySelectorAll(".view"));
   var navs = [].slice.call(document.querySelectorAll("[data-nav]"));
@@ -375,7 +438,7 @@ footer{text-align:center;color:rgba(255,255,255,.28);font-size:.8rem;padding:0 3
 .rings i:nth-child(3){width:680px;height:680px;border-color:rgba(255,95,31,.06);animation-delay:-5.2s}
 @keyframes ring{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.05)}}
 
-.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.areas{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .area{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:236px;padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--card);transition:transform .45s var(--ease),border-color .3s,background .3s}
 .area::after{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;height:90%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,95,31,.25),transparent);opacity:0;transition:opacity .4s}
 .area:hover{transform:translateY(-4px);border-color:rgba(255,95,31,.45);background:var(--card2)}
@@ -490,6 +553,27 @@ footer{text-align:center;color:rgba(255,255,255,.28);font-size:.8rem;padding:0 3
 .ctile:hover{transform:translateY(-4px);border-color:rgba(255,95,31,.45)}
 .c-k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--o);font-weight:700}
 .ctile h3{font-family:var(--d);font-weight:800;font-size:1.35rem;letter-spacing:-.015em;margin-top:6px}
+.c-s{font-size:.86rem;color:var(--dim);margin-top:6px}
+.funil{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.fz{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(255,95,31,.10),transparent)}
+.fz b{font-family:var(--d);font-size:1rem}.fz span{color:var(--mut);font-size:.86rem;line-height:1.45}
+.objs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.obj{padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.obj header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.obj h3{font-family:var(--d);font-weight:800;font-size:1.3rem;letter-spacing:-.015em}
+.tag{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--o);border:1px solid rgba(255,95,31,.35);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.o-p{color:var(--ink);font-size:.93rem;line-height:1.5;margin-top:10px}
+.obj dl{margin-top:12px;display:grid;gap:2px}
+.obj dt{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+.obj dd{font-size:.88rem;color:var(--mut);line-height:1.45}
+.obj.alt{background:transparent;border-style:dashed}
+.oab{margin-top:14px;font-size:.86rem;color:var(--mut)}.oab b{color:var(--o)}
+.steps{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.steps li{counter-increment:st;padding:16px;border:1px solid var(--line);border-radius:14px;font-size:.86rem;color:var(--mut);line-height:1.45}
+.steps li::before{content:"0" counter(st);display:block;font-family:var(--d);font-weight:800;color:var(--o);font-size:.85rem;margin-bottom:4px}
+.steps b{display:block;color:var(--ink);font-size:.95rem;margin-bottom:2px}.steps i{color:var(--ink);font-style:normal;font-weight:600}
+@media(max-width:1100px){.objs,.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.objs,.steps,.funil{grid-template-columns:1fr}}
 
 /* biblioteca */
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin:-14px 0 34px}
