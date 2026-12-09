@@ -793,7 +793,7 @@ const PRODUCTS = [
   {
     id: "assessoria", name: "Assessoria Light & Pro", desc: "Gestão de tráfego, CRM e presença digital",
     links: [
-      { label: "Onboarding", sub: "Kickoff com o cliente", kind: "deck", href: "./onboarding-assessoria-light-pro/index.html" },
+      { label: "Onboarding", sub: "Kickoff com o cliente", kind: "deck", href: "./onboarding-assessoria/index.html" },
       { label: "Manual de Entrega", sub: "Escopo e alinhamento", kind: "doc", href: "./playbook-entrega-alinhamento/index.html" },
       { label: "Playbook de Funções", sub: "Escopo, rotinas e KPIs", kind: "doc", href: "./playbook-assessoria-light-pro/index.html" },
       CONSULTORIA_COMERCIAL,
