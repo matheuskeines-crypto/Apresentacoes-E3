@@ -24,7 +24,7 @@ export const proposta = {
   slug: "proposta-assessoria-light-pro", layout: "vertical",
   title: "Proposta · Assessoria Light & Pro",
   slides: [
-    { type: "cover", kicker: "Proposta Comercial · E3 Digital",
+    { type: "cover", kicker: "Proposta Comercial · E3 Company",
       title: 'Assessoria <span class="hl">Light & Pro</span>',
       subtitle: "Um sprint de 17 dias que sai do kick-off à página de vendas no ar, com campanhas ativas e comercial alinhado.",
       tag: "Do dia 1 ao dia 17" },
@@ -49,7 +49,7 @@ export const proposta = {
       author: "Método E3 · Assessoria Light & Pro" },
     { type: "final", title: "Vamos começar.",
       subtitle: "Um sprint desenhado para tirar sua captação do zero em menos de três semanas.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };
 
@@ -57,12 +57,12 @@ export const onboarding = {
   slug: "onboarding-assessoria-light-pro",
   title: "Onboarding · Assessoria Light & Pro",
   slides: [
-    { type: "cover", kicker: "Onboarding · E3 Digital",
+    { type: "cover", kicker: "Onboarding · E3 Company",
       title: 'Bem-vindo ao <span class="hl">Onboarding</span>',
-      subtitle: "da E3 Digital — o hub de marketing e vendas para advogados.",
+      subtitle: "da E3 Company — o hub de marketing e vendas para advogados.",
       tag: "Assessoria Light & Pro" },
 
-    { type: "stats", kicker: "Quem somos", title: "Quem é a E3 Digital",
+    { type: "stats", kicker: "Quem somos", title: "Quem é a E3 Company",
       items: [
         { v: "+R$20M", l: "já investidos em mídia paga" },
         { v: "+800", l: "escritórios atendidos" },
@@ -183,7 +183,7 @@ export const onboarding = {
         { icon: "dollar", title: "Pagamentos em dia", desc: "Para que as campanhas rodem sem interrupções, os pagamentos das plataformas precisam ser feitos dentro do prazo. A falta de pagamento pode prejudicar o desempenho das campanhas." },
       ] },
 
-    { type: "reward", kicker: "Indique e seja recompensado", title: "Programa de Indicação E3 Digital",
+    { type: "reward", kicker: "Indique e seja recompensado", title: "Programa de Indicação E3 Company",
       lead: "A confiança no nosso trabalho é o pilar do nosso escritório, e muitas das nossas melhores parcerias começam por uma recomendação. Por isso, premiamos nossos clientes por cada indicação fechada.",
       amount: "R$ 300,00", caption: "Você nos indica e, ao fechar o contrato, a recompensa é sua.",
       optsTitle: "Você escolhe como quer receber a sua recompensa",
@@ -194,7 +194,7 @@ export const onboarding = {
 
     { type: "final", title: "Vamos começar.",
       subtitle: "O onboarding é o primeiro passo para escalar o seu escritório.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };
 
@@ -202,7 +202,7 @@ export const offboarding = {
   slug: "offboarding-assessoria-light-pro",
   title: "Entrega Final · Assessoria Light & Pro",
   slides: [
-    { type: "cover", kicker: "Entrega Final · E3 Digital",
+    { type: "cover", kicker: "Entrega Final · E3 Company",
       title: 'O que <span class="hl">construímos</span> juntos',
       subtitle: "Uma retrospectiva do sprint de 17 dias da Assessoria Light & Pro.",
       tag: "Assessoria Light & Pro" },
@@ -223,6 +223,6 @@ export const offboarding = {
       ] },
     { type: "final", title: "Obrigado pela parceria.",
       subtitle: "Sua máquina de captação está no ar — vamos escalar.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };

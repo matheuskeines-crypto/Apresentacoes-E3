@@ -22,7 +22,7 @@ export const proposta = {
   slug: "proposta-social-media", layout: "vertical",
   title: "Proposta · Social Media",
   slides: [
-    { type: "cover", kicker: "Proposta Comercial · E3 Digital",
+    { type: "cover", kicker: "Proposta Comercial · E3 Company",
       title: 'Social <span class="hl">Media</span>',
       subtitle: "Presença digital consistente e estratégica: conteúdo que constrói autoridade e atrai o cliente certo.",
       tag: "Gestão de redes · E3" },
@@ -45,10 +45,10 @@ export const proposta = {
         { icon: "users", title: "Conversão", desc: "Contatos e leads gerados a partir do conteúdo." },
       ] },
     { type: "quote", text: "Presença digital não é postar por postar. É <span class=\"hl\">construir autoridade</span> que atrai o cliente certo.",
-      author: "E3 Digital · Social Media" },
+      author: "E3 Company · Social Media" },
     { type: "final", title: "Vamos ao ar.",
       subtitle: "Conteúdo estratégico, consistente e com a sua cara — todo mês.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };
 
@@ -56,7 +56,7 @@ export const onboarding = {
   slug: "onboarding-social-media",
   title: "Onboarding · Social Media",
   slides: [
-    { type: "cover", kicker: "Onboarding · E3 Digital",
+    { type: "cover", kicker: "Onboarding · E3 Company",
       title: 'Bem-vindo ao <span class="hl">Social Media</span>',
       subtitle: "Vamos alinhar a linha editorial, o fluxo de produção e o que precisamos de você a cada mês.",
       tag: "Gestão de redes · E3" },
@@ -78,7 +78,7 @@ export const onboarding = {
       ] },
     { type: "final", title: "Bora ao ar.",
       subtitle: "Primeiro passo: alinhar a linha editorial e nos enviar os primeiros materiais.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };
 
@@ -86,7 +86,7 @@ export const offboarding = {
   slug: "offboarding-social-media",
   title: "Entrega Final · Social Media",
   slides: [
-    { type: "cover", kicker: "Entrega Final · E3 Digital",
+    { type: "cover", kicker: "Entrega Final · E3 Company",
       title: 'O que <span class="hl">construímos</span> juntos',
       subtitle: "Uma retrospectiva do trabalho de Social Media realizado no período.",
       tag: "Gestão de redes · E3" },
@@ -113,6 +113,6 @@ export const offboarding = {
       ] },
     { type: "final", title: "Obrigado pela parceria.",
       subtitle: "Construímos uma presença consistente — vamos manter no ar.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };

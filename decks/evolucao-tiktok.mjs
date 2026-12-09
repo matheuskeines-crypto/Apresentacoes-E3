@@ -154,7 +154,7 @@ export const liveTiktok = {
   slug: "live-tiktok-evolucao-juridica",
   title: "Live Estratégica no TikTok · Evolução Jurídica",
   slides: [
-    { type: "cover", kicker: "Evolução Jurídica · E3 Digital",
+    { type: "cover", kicker: "Evolução Jurídica · E3 Company",
       title: 'Live Estratégica no <span class="hl">TikTok</span>',
       subtitle: "Como transformar uma transmissão ao vivo em autoridade, audiência e novos clientes — dentro das regras da OAB.",
       tag: "Evolução" },

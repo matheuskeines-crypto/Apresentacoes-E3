@@ -3,7 +3,7 @@ export const treinamentoComercial = {
   slug: "treinamento-comercial",
   title: "Treinamento Comercial",
   slides: [
-    { type: "cover", kicker: "E3 Digital · Treinamento",
+    { type: "cover", kicker: "E3 Company · Treinamento",
       title: 'Treinamento <span class="hl">Comercial</span>',
       subtitle: "O processo de vendas que transforma leads em clientes — e clientes em novas reuniões.",
       tag: "Playbook comercial E3" },
@@ -67,10 +67,10 @@ export const treinamentoComercial = {
       note: "Escale a base e a indicação vira um funil de receita constante e sem custo de aquisição." },
 
     { type: "quote", text: "Venda não é sorte, é <span class=\"hl\">processo</span>. E o melhor lead é o que um cliente feliz te entrega.",
-      author: "E3 Digital · Playbook Comercial" },
+      author: "E3 Company · Playbook Comercial" },
 
     { type: "final", title: "Bora vender melhor.",
       subtitle: "Aplique o processo, registre tudo no CRM e ative o funil de indicação desde o primeiro cliente.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };

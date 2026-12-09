@@ -24,7 +24,7 @@ export const proposta = {
   slug: "proposta-aceleracao-comercial", layout: "vertical",
   title: "Proposta · Aceleração Comercial",
   slides: [
-    { type: "cover", kicker: "Proposta Comercial · E3 Digital",
+    { type: "cover", kicker: "Proposta Comercial · E3 Company",
       title: 'Aceleração <span class="hl">Comercial</span>',
       subtitle: "Transforme sua operação de vendas em uma máquina que não perde lead qualificado — em 8 semanas.",
       tag: "Programa intensivo · 2 meses" },
@@ -50,7 +50,7 @@ export const proposta = {
       author: "Método E3 · Aceleração Comercial" },
     { type: "final", title: "Vamos acelerar.",
       subtitle: "Um processo estruturado para gerar os primeiros resultados ainda no primeiro mês — não em seis.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };
 
@@ -58,7 +58,7 @@ export const onboarding = {
   slug: "onboarding-aceleracao-comercial",
   title: "Onboarding · Aceleração Comercial",
   slides: [
-    { type: "cover", kicker: "Onboarding · E3 Digital",
+    { type: "cover", kicker: "Onboarding · E3 Company",
       title: 'Bem-vindo à <span class="hl">Aceleração</span>',
       subtitle: "Os próximos 45 minutos alinham expectativas, mapeiam sua operação e definem o que cada um faz para começarmos rápido.",
       tag: "Aceleração Comercial · 8 semanas" },
@@ -97,7 +97,7 @@ export const onboarding = {
       ] },
     { type: "final", title: "Bora começar.",
       subtitle: "Seu primeiro passo: formulário de diagnóstico preenchido e acessos liberados em até 48h.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };
 
@@ -105,7 +105,7 @@ export const offboarding = {
   slug: "offboarding-aceleracao-comercial",
   title: "Entrega Final · Aceleração Comercial",
   slides: [
-    { type: "cover", kicker: "Entrega Final · E3 Digital",
+    { type: "cover", kicker: "Entrega Final · E3 Company",
       title: 'O que <span class="hl">construímos</span> juntos',
       subtitle: "Uma retrospectiva de tudo que entregamos na Aceleração Comercial.",
       tag: "Aceleração Comercial · 8 semanas" },
@@ -132,6 +132,6 @@ export const offboarding = {
       ] },
     { type: "final", title: "Obrigado pela parceria.",
       subtitle: "Construímos uma base sólida — agora é hora de escalar.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };

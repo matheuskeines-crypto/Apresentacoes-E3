@@ -22,7 +22,7 @@ export const proposta = {
   slug: "proposta-estruturacao-pro", layout: "vertical",
   title: "Proposta · Estruturação",
   slides: [
-    { type: "cover", kicker: "Proposta Comercial · E3 Digital",
+    { type: "cover", kicker: "Proposta Comercial · E3 Company",
       title: 'Estruturação',
       subtitle: "Mídia, tecnologia e comercial estruturados em 6 semanas — as três engrenagens do crescimento previsível.",
       tag: "Estruturação · 6 semanas" },
@@ -48,7 +48,7 @@ export const proposta = {
       author: "Método E3 · Estruturação" },
     { type: "final", title: "Vamos estruturar.",
       subtitle: "Do diagnóstico à consolidação, sua operação sai do improviso e entra no padrão.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };
 
@@ -66,12 +66,12 @@ export const onboarding = {
   slug: "onboarding-estruturacao-pro",
   title: "Onboarding · Estruturação",
   slides: [
-    { type: "cover", kicker: "Onboarding · E3 Digital",
+    { type: "cover", kicker: "Onboarding · E3 Company",
       title: 'Bem-vindo ao <span class="hl">Onboarding</span>',
-      subtitle: "da E3 Digital — o hub de marketing e vendas para advogados.",
+      subtitle: "da E3 Company — o hub de marketing e vendas para advogados.",
       tag: "Estruturação" },
 
-    { type: "stats", kicker: "Quem somos", title: "Quem é a E3 Digital",
+    { type: "stats", kicker: "Quem somos", title: "Quem é a E3 Company",
       items: [
         { v: "+R$20M", l: "já investidos em mídia paga" },
         { v: "+800", l: "escritórios atendidos" },
@@ -182,7 +182,7 @@ export const onboarding = {
         { icon: "dollar", title: "Pagamentos em dia", desc: "Para que as campanhas rodem sem interrupções, os pagamentos das plataformas precisam ser feitos dentro do prazo. A falta de pagamento pode prejudicar o desempenho das campanhas." },
       ] },
 
-    { type: "reward", kicker: "Indique e seja recompensado", title: "Programa de Indicação E3 Digital",
+    { type: "reward", kicker: "Indique e seja recompensado", title: "Programa de Indicação E3 Company",
       lead: "A confiança no nosso trabalho é o pilar do nosso escritório, e muitas das nossas melhores parcerias começam por uma recomendação. Por isso, premiamos nossos clientes por cada indicação fechada.",
       amount: "R$ 300,00", caption: "Você nos indica e, ao fechar o contrato, a recompensa é sua.",
       optsTitle: "Você escolhe como quer receber a sua recompensa",
@@ -193,14 +193,14 @@ export const onboarding = {
 
     { type: "final", title: "Vamos começar.",
       subtitle: "O onboarding é o primeiro passo para escalar o seu escritório.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };
 export const offboarding = {
   slug: "offboarding-estruturacao-pro",
   title: "Entrega Final · Estruturação",
   slides: [
-    { type: "cover", kicker: "Entrega Final · E3 Digital",
+    { type: "cover", kicker: "Entrega Final · E3 Company",
       title: 'O que <span class="hl">construímos</span> juntos',
       subtitle: "Uma retrospectiva de tudo que entregamos na Estruturação.",
       tag: "Estruturação · 6 semanas" },
@@ -227,7 +227,7 @@ export const offboarding = {
       ] },
     { type: "final", title: "Obrigado pela parceria.",
       subtitle: "As três engrenagens estão girando — agora é acelerar.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };
 
@@ -235,7 +235,7 @@ export const auditoriaMidia = {
   slug: "auditoria-midia-paga-estruturacao",
   title: "Auditoria de Mídia Paga · Estruturação",
   slides: [
-    { type: "cover", kicker: "Auditoria de Mídia Paga · E3 Digital",
+    { type: "cover", kicker: "Auditoria de Mídia Paga · E3 Company",
       title: 'Anúncios que viram <span class="hl">clientes</span>',
       subtitle: "Como falar com a pessoa certa, no momento certo, para o seu escritório crescer com previsibilidade.",
       tag: "Estruturação" },
@@ -351,6 +351,6 @@ export const auditoriaMidia = {
 
     { type: "final", title: "Anúncio bom é anúncio que conversa.",
       subtitle: "Com a mensagem certa para cada etapa, cada real investido trabalha a favor do seu escritório.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };

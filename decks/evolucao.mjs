@@ -32,7 +32,7 @@ export const proposta = {
   slug: "proposta-evolucao-juridica", layout: "vertical",
   title: "Proposta · Evolução Jurídica",
   slides: [
-    { type: "cover", kicker: "Proposta Comercial · E3 Digital",
+    { type: "cover", kicker: "Proposta Comercial · E3 Company",
       title: 'Evolução <span class="hl">Jurídica</span>',
       subtitle: "Marketing, posicionamento e vendas integrados em um único processo de crescimento para o seu escritório.",
       tag: "Basic + Pro · 8 semanas" },
@@ -52,7 +52,7 @@ export const proposta = {
       ] },
     { type: "final", title: "Vamos evoluir.",
       subtitle: "Do diagnóstico à escala, um processo desenhado para o crescimento do seu escritório.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };
 
@@ -60,7 +60,7 @@ export const onboarding = {
   slug: "onboarding-evolucao-juridica",
   title: "Onboarding · Evolução Jurídica",
   slides: [
-    { type: "cover", kicker: "Onboarding · E3 Digital",
+    { type: "cover", kicker: "Onboarding · E3 Company",
       title: 'Bem-vindo à <span class="hl">Evolução Jurídica</span>',
       subtitle: "Vamos alinhar o método, a jornada de algumas semanas e o que precisamos de você para começar.",
       tag: "Basic + Pro · 8 semanas" },
@@ -157,7 +157,7 @@ export const onboarding = {
 
     { type: "final", title: "Bora evoluir.",
       subtitle: "Seu primeiro passo: formulário de diagnóstico e acessos liberados para começar a Semana 1.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };
 
@@ -165,7 +165,7 @@ export const offboarding = {
   slug: "offboarding-evolucao-juridica",
   title: "Entrega Final · Evolução Jurídica",
   slides: [
-    { type: "cover", kicker: "Entrega Final · E3 Digital",
+    { type: "cover", kicker: "Entrega Final · E3 Company",
       title: 'O que <span class="hl">construímos</span> juntos',
       subtitle: "Uma retrospectiva de tudo que entregamos na Evolução Jurídica.",
       tag: "Basic + Pro · 8 semanas" },
@@ -192,6 +192,6 @@ export const offboarding = {
       ] },
     { type: "final", title: "Obrigado pela parceria.",
       subtitle: "Do diagnóstico à escala — a evolução continua.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };

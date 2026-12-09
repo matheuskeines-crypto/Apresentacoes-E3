@@ -22,7 +22,7 @@ export const proposta = {
   slug: "proposta-estruturacao-instagram", layout: "vertical",
   title: "Proposta · Estruturação de Instagram",
   slides: [
-    { type: "cover", kicker: "Proposta Comercial · E3 Digital",
+    { type: "cover", kicker: "Proposta Comercial · E3 Company",
       title: 'Estruturação de <span class="hl">Instagram</span>',
       subtitle: "Transformamos seu perfil em uma vitrine de autoridade que atrai o cliente certo e transmite confiança.",
       tag: "Setup de perfil · E3" },
@@ -46,10 +46,10 @@ export const proposta = {
         { icon: "handshake", title: "Prova & conexão", desc: "Casos, bastidores e chamadas para contato." },
       ] },
     { type: "quote", text: "Seu perfil é a primeira reunião com o cliente. Ele precisa vender <span class=\"hl\">autoridade</span> antes de você dizer uma palavra.",
-      author: "E3 Digital · Estruturação de Instagram" },
+      author: "E3 Company · Estruturação de Instagram" },
     { type: "final", title: "Vamos estruturar seu perfil.",
       subtitle: "Uma vitrine digital que trabalha por você 24 horas por dia.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };
 
@@ -57,7 +57,7 @@ export const onboarding = {
   slug: "onboarding-estruturacao-instagram",
   title: "Onboarding · Estruturação de Instagram",
   slides: [
-    { type: "cover", kicker: "Onboarding · E3 Digital",
+    { type: "cover", kicker: "Onboarding · E3 Company",
       title: 'Bem-vindo à <span class="hl">Estruturação</span>',
       subtitle: "Vamos alinhar o posicionamento, a identidade e o que precisamos de você para colocar seu perfil no ar.",
       tag: "Setup de perfil · E3" },
@@ -79,7 +79,7 @@ export const onboarding = {
       ] },
     { type: "final", title: "Bora pro ar.",
       subtitle: "Primeiro passo: liberar o acesso ao perfil e nos enviar fotos e informações.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };
 
@@ -87,7 +87,7 @@ export const offboarding = {
   slug: "offboarding-estruturacao-instagram",
   title: "Entrega Final · Estruturação de Instagram",
   slides: [
-    { type: "cover", kicker: "Entrega Final · E3 Digital",
+    { type: "cover", kicker: "Entrega Final · E3 Company",
       title: 'O que <span class="hl">construímos</span> juntos',
       subtitle: "Uma retrospectiva da estruturação do seu perfil.",
       tag: "Setup de perfil · E3" },
@@ -108,6 +108,6 @@ export const offboarding = {
       ] },
     { type: "final", title: "Obrigado pela parceria.",
       subtitle: "Seu perfil virou uma vitrine de autoridade — agora é manter no ar.",
-      contact: "E3 Digital · o hub de marketing e vendas para advogados" },
+      contact: "E3 Company · o hub de marketing e vendas para advogados" },
   ],
 };
