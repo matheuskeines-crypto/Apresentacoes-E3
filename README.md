@@ -1,6 +1,6 @@
 # e3-apresentacoes
 
-Hub de apresentações dos produtos da **E3 Digital**. Um gerador estático: cada produto vira um site autossuficiente (HTML único, sem build de framework), publicado na Vercel.
+Hub de apresentações dos produtos da **E3 Company**. Um gerador estático: cada produto vira um site autossuficiente (HTML único, sem build de framework), publicado na Vercel.
 
 ## Como funciona
 

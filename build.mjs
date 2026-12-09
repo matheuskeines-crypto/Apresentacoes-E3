@@ -1,7 +1,9 @@
-// E3 Digital — gerador de sites de apresentação (slides) autossuficientes.
+// E3 Company — gerador de sites de apresentação (slides) autossuficientes.
 // Cada deck vira dist/<slug>/index.html com a estética E3 embutida.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
 import { buildSearchIndex, discover } from "./scripts/search-index.mjs";
+import { hubHTML } from "./scripts/hub-page.mjs";
+import { ACADEMIA_MODULOS } from "./scripts/gen-academia.mjs";
 import { GUIAS, pagesFile } from "./scripts/guias.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -286,7 +288,7 @@ function page(deck) {
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="google" content="notranslate"/>
-<title>${esc(deck.title)} — E3 Digital</title>
+<title>${esc(deck.title)} — E3 Company</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -693,7 +695,7 @@ function pageV(deck) {
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="google" content="notranslate"/>
-<title>${esc(deck.title)} — E3 Digital</title>
+<title>${esc(deck.title)} — E3 Company</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -765,7 +767,7 @@ for (const deck of decks) {
 }
 
 /* ─── playbooks (HTML responsivo, com "Baixar PDF" via impressão) ─── */
-for (const gen of ["gen-playbook.mjs", "gen-playbook-entrega.mjs", "gen-manual-evolucao.mjs", "gen-playbook-evolucao.mjs", "gen-manual-estruturacao.mjs", "gen-playbook-estruturacao.mjs", "gen-teses.mjs", "gen-trilhas.mjs", "gen-links.mjs", "gen-cursos.mjs"]) {
+for (const gen of ["gen-playbook.mjs", "gen-playbook-entrega.mjs", "gen-manual-evolucao.mjs", "gen-playbook-evolucao.mjs", "gen-manual-estruturacao.mjs", "gen-playbook-estruturacao.mjs", "gen-teses.mjs", "gen-trilhas.mjs", "gen-links.mjs", "gen-cursos.mjs", "gen-academia.mjs"]) {
   execFileSync(process.execPath, [join(__dirname, "scripts", gen)], { stdio: "inherit" });
 }
 
@@ -789,14 +791,17 @@ const ARROW = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentC
 
 const CONSULTORIA_COMERCIAL = { label: "Consultoria Comercial", sub: "Playbook comercial", kind: "site", href: "https://consultoriacomerciale3digital.lovable.app/#entregas" };
 
+const OFF = (slug) => ({ label: "Offboarding", sub: "Entrega final ao cliente", kind: "deck", href: `./offboarding-${slug}/index.html` });
+
 const PRODUCTS = [
   {
     id: "assessoria", name: "Assessoria Light & Pro", desc: "Gestão de tráfego, CRM e presença digital",
     links: [
-      { label: "Onboarding", sub: "Kickoff com o cliente", kind: "deck", href: "./onboarding-assessoria/index.html" },
+      { label: "Onboarding", sub: "Kickoff com o cliente · Light e Pro", kind: "deck", href: "./onboarding-assessoria/index.html" },
       { label: "Manual de Entrega", sub: "Escopo e alinhamento", kind: "doc", href: "./playbook-entrega-alinhamento/index.html" },
       { label: "Playbook de Funções", sub: "Escopo, rotinas e KPIs", kind: "doc", href: "./playbook-assessoria-light-pro/index.html" },
       CONSULTORIA_COMERCIAL,
+      OFF("assessoria-light-pro"),
     ],
   },
   {
@@ -804,6 +809,7 @@ const PRODUCTS = [
     links: [
       { label: "Onboarding", sub: "Kickoff com o cliente", kind: "deck", href: "./onboarding-aceleracao-comercial/index.html" },
       CONSULTORIA_COMERCIAL,
+      OFF("aceleracao-comercial"),
     ],
   },
   {
@@ -816,6 +822,7 @@ const PRODUCTS = [
       { label: "Forms 360°", sub: "Formulário de diagnóstico", kind: "form", href: "https://forms.gle/iZQ3dn1iJUEWcgeH7" },
       { label: "Auditoria Criativa", sub: "Diagnóstico criativo do Instagram", kind: "deck", href: "./auditoria-criativa/index.html" },
       { label: "Live Estratégica TikTok", sub: "Treinamento de live para advogados", kind: "deck", href: "./live-tiktok-evolucao-juridica/index.html" },
+      OFF("evolucao-juridica"),
     ],
   },
   {
@@ -828,15 +835,54 @@ const PRODUCTS = [
       { label: "Forms 360°", sub: "Formulário de diagnóstico", kind: "form", href: "https://forms.gle/2SPjwk6HiPpgXgsq9" },
       { label: "Auditoria Criativa", sub: "Diagnóstico criativo do Instagram", kind: "deck", href: "./auditoria-criativa/index.html" },
       { label: "Auditoria de Mídia Paga", sub: "Funil, vídeos e campanhas", kind: "deck", href: "./auditoria-midia-paga-estruturacao/index.html" },
+      OFF("estruturacao-pro"),
+    ],
+  },
+  {
+    id: "social", name: "Social Media", desc: "Gestão de redes: ciclo mensal de conteúdo",
+    links: [
+      { label: "Onboarding", sub: "Kickoff com o cliente", kind: "deck", href: "./onboarding-social-media/index.html" },
+      OFF("social-media"),
+    ],
+  },
+  {
+    id: "instagram", name: "Estruturação de Instagram", desc: "Setup e posicionamento do perfil",
+    links: [
+      { label: "Onboarding", sub: "Kickoff com o cliente", kind: "deck", href: "./onboarding-estruturacao-instagram/index.html" },
+      OFF("estruturacao-instagram"),
     ],
   },
 ];
 
-const KNOWLEDGE = [
-  { label: "Cursos", sub: "Comercial interno e plataformas", kind: "course", href: "./cursos/index.html" },
-  { label: "Trilhas de Desenvolvimento", sub: "Formação por função · 90 dias", kind: "trail", href: "./trilhas/index.html" },
+/* Comercial: propostas (abertas com o cliente na reunião de venda) e capacitação comercial. */
+const COMERCIAL = [
+  { label: "Proposta · Assessoria Light & Pro", sub: "Página da proposta", kind: "site", href: "./proposta-assessoria-light-pro/index.html" },
+  { label: "Proposta · Aceleração Comercial", sub: "Página da proposta", kind: "site", href: "./proposta-aceleracao-comercial/index.html" },
+  { label: "Proposta · Evolução", sub: "Página da proposta", kind: "site", href: "./proposta-evolucao-juridica/index.html" },
+  { label: "Proposta · Estruturação", sub: "Página da proposta", kind: "site", href: "./proposta-estruturacao-pro/index.html" },
+  { label: "Proposta · Social Media", sub: "Página da proposta", kind: "site", href: "./proposta-social-media/index.html" },
+  { label: "Proposta · Estruturação de Instagram", sub: "Página da proposta", kind: "site", href: "./proposta-estruturacao-instagram/index.html" },
+];
+const COMERCIAL_KNOW = [
+  { label: "Treinamento Comercial", sub: "Funil, indicação e calculadora · interno", kind: "deck", href: "./treinamento-comercial/index.html" },
+  CONSULTORIA_COMERCIAL,
+  { label: "Metodologia CPP", sub: "Canais, Produtos e Processo", kind: "site", href: "https://metodocpp.lovable.app/" },
+];
+
+/* Começo: integração de quem chega (Academia) + formação por função (trilhas). */
+const ACADEMIA = { label: "Academia E3", sub: "Integração em 8 módulos: empresa, cultura, estrutura, produtos, jornada do cliente, ferramentas, ética e glossário.", kind: "course", href: "./academia/index.html" };
+const TRILHAS = [
+  { label: "Account Manager", sub: "Trilha de 90 dias", kind: "trail", href: "./trilha-account/index.html" },
+  { label: "Gestor de Projetos", sub: "Trilha de 90 dias", kind: "trail", href: "./trilha-gestor-projetos/index.html" },
+  { label: "Gestor de Tráfego", sub: "Trilha de 90 dias", kind: "trail", href: "./trilha-gestor-trafego/index.html" },
   { label: "Apresentação da Empresa", sub: "Playlist · YouTube", kind: "video", href: "https://youtube.com/playlist?list=PLDqQzbm7q4NQ&si=Mf2_kLJ63HbhvBpB" },
+];
+
+/* Biblioteca: consulta do dia a dia. */
+const KNOWLEDGE = [
+  { label: "Cursos", sub: "Comercial interno, guias e plataformas", kind: "course", href: "./cursos/index.html" },
   { label: "Materiais sobre Teses", sub: "82 teses por área, com CPL", kind: "folder", href: "./materiais-pdf/index.html" },
+  { label: "Trilhas de Desenvolvimento", sub: "Formação por função · 90 dias", kind: "trail", href: "./trilhas/index.html" },
   { label: "Links Úteis", sub: "Formulários e links", kind: "link", href: "./links-uteis/index.html" },
 ];
 
@@ -859,148 +905,29 @@ const prodCard = (p) => `<section class="pcard" data-p="${p.id}">
 const HUB_SEARCH_JS = readFileSync(join(__dirname, "scripts", "hub-search.client.js"), "utf8")
   .replace("/*ICONS*/{}", JSON.stringify(HUB_ICONS));
 
-const menuHTML = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Hub E3 — E3 Digital</title>
-<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--o:#FF5F1F;--o2:#FF3300;--bg:#0d0a09;--card:#161211;--card2:#1c1715;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);--mute:rgba(255,255,255,.5);--d:'Bricolage Grotesque',sans-serif;--s:'DM Sans',sans-serif}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{background:var(--bg);color:#fff;font-family:var(--s);min-height:100vh;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.glow{position:fixed;border-radius:50%;filter:blur(130px);pointer-events:none;z-index:0}
-.g1{top:-10%;left:12%;width:44vw;height:44vw;background:rgba(255,95,31,.16)}
-.g2{bottom:-15%;right:8%;width:40vw;height:40vw;background:rgba(255,51,0,.10)}
-.top{position:sticky;top:0;z-index:20;background:rgba(13,10,9,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top-in{max-width:1320px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;gap:28px}
-.brand img{height:42px;width:auto;display:block}
-.search{flex:1;max-width:600px;margin:0 auto;position:relative}
-.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--mute);pointer-events:none}
-.search input{width:100%;height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:#fff;font-family:var(--s);font-size:.95rem;padding:0 64px 0 44px;outline:none;transition:.2s}
-.search input::placeholder{color:rgba(255,255,255,.38)}
-.search input:focus{border-color:rgba(255,95,31,.55);box-shadow:0 0 0 4px rgba(255,95,31,.1)}
-.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--s);font-size:.72rem;color:var(--mute);border:1px solid var(--line2);border-radius:6px;padding:3px 7px;background:rgba(255,255,255,.03)}
-.nav{display:flex;gap:26px;font-weight:600;font-size:.93rem}
-.nav a{color:rgba(255,255,255,.85);transition:.2s}
-.nav a:hover{color:var(--o)}
-main{position:relative;z-index:2;max-width:1320px;margin:0 auto;padding:56px 32px 80px}
-.hero h1{font-family:var(--d);font-weight:800;font-size:clamp(2.8rem,6vw,4.4rem);letter-spacing:-.035em;line-height:1}
-.hero h1 span{color:var(--o)}
-.hero p{color:rgba(255,255,255,.62);font-size:1.12rem;margin-top:14px}
-.sec{margin-top:56px}
-.sec-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin-bottom:20px}
-.sec-h h2{font-family:var(--d);font-weight:800;font-size:1.6rem;letter-spacing:-.02em}
-.sec-h p{color:var(--mute);font-size:.95rem}
-.kgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.kcard{position:relative;display:flex;flex-direction:column;padding:18px 18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:.25s}
-.kcard .ico{margin-bottom:16px}
-.kt{font-weight:700;font-size:1.05rem}
-.ks{color:var(--mute);font-size:.86rem;margin-top:4px}
-.arr{position:absolute;top:18px;right:18px;width:17px;height:17px;color:rgba(255,255,255,.3);transition:.25s}
-.kcard:hover,.item:hover{border-color:rgba(255,95,31,.45);background:var(--card2)}
-.kcard:hover .arr,.item:hover .arr{color:var(--o);transform:translate(2px,-2px)}
-.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-.pill{font-family:var(--s);font-weight:600;font-size:.92rem;color:#fff;background:transparent;border:1px solid var(--line2);border-radius:999px;padding:11px 20px;cursor:pointer;transition:.2s}
-.pill:hover{border-color:rgba(255,95,31,.5)}
-.pill.on{background:linear-gradient(135deg,var(--o),var(--o2));border-color:transparent;box-shadow:0 8px 24px rgba(255,95,31,.25)}
-.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;align-items:start}
-.pcard{border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.015);padding:28px}
-.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:22px}
-.phead h3{font-family:var(--d);font-weight:800;font-size:1.55rem;letter-spacing:-.02em}
-.phead p{color:var(--mute);font-size:.93rem;margin-top:5px}
-.count{flex:0 0 auto;font-weight:700;font-size:.8rem;color:rgba(255,255,255,.85);background:rgba(255,255,255,.06);border-radius:999px;padding:7px 13px}
-.items{display:flex;flex-direction:column;gap:11px}
-.item{position:relative;display:flex;align-items:center;gap:16px;padding:15px 52px 15px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:.25s}
-.item .arr{top:50%;margin-top:-8.5px}
-.item:hover .arr{transform:translate(2px,-2px)}
-.it-txt{display:flex;flex-direction:column;min-width:0}
-.it{font-weight:700;font-size:1.02rem}
-.is{color:var(--mute);font-size:.84rem;margin-top:2px}
-.ico{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
-.ico svg{width:20px;height:20px}
-.ico-deck,.ico-folder{background:rgba(255,95,31,.14);color:#ff7a45}
-.ico-doc{background:rgba(214,170,120,.14);color:#e2b98a}
-.ico-site,.ico-link{background:rgba(110,150,255,.14);color:#8aa8ff}
-.ico-form,.ico-trail{background:rgba(80,200,140,.14);color:#6fd6a3}
-.ico-video{background:rgba(240,90,120,.14);color:#f2849a}
-.ico-course{background:rgba(190,130,255,.14);color:#c39bff}
-.results{max-width:900px;margin:0 auto}
-.res-head{margin:8px 0 24px}
-.res-head h2{font-family:var(--d);font-weight:800;font-size:1.8rem;letter-spacing:-.02em}
-.res-head p{color:var(--mute);font-size:.98rem;margin-top:5px}
-.res{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.015);margin-bottom:14px;overflow:hidden}
-.res-top{position:relative;display:flex;align-items:center;gap:16px;padding:16px 52px 16px 16px;background:var(--card);transition:.2s}
-.res-top .arr{top:50%;margin-top:-8.5px}
-.res-top:hover{background:var(--card2)}
-.res-top:hover .arr{color:var(--o);transform:translate(2px,-2px)}
-.res-t{display:flex;flex-direction:column;min-width:0}
-.res-name{font-weight:700;font-size:1.06rem}
-.res-g{color:var(--mute);font-size:.84rem;margin-top:2px}
-.res-p{display:flex;flex-direction:column;gap:4px;padding:13px 22px 13px 76px;border-top:1px solid var(--line);transition:.2s}
-.res-p:hover{background:rgba(255,95,31,.07)}
-.res-pl{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--o)}
-.res-s{color:rgba(255,255,255,.72);font-size:.93rem;line-height:1.55}
-.res-more{display:block;padding:10px 22px 14px 76px;border-top:1px solid var(--line);color:var(--mute);font-size:.8rem}
-.empty-res{color:var(--mute);font-size:1rem;padding:8px 0 40px}
-mark{background:rgba(255,95,31,.3);color:#fff;border-radius:3px;padding:0 2px}
-@media(max-width:600px){.res-p,.res-more{padding-left:20px}}
-.empty{display:none;text-align:center;color:var(--mute);padding:48px 0;font-size:1rem}
-.hide{display:none!important}
-footer{position:relative;z-index:2;text-align:center;color:rgba(255,255,255,.3);font-size:.82rem;padding:0 32px 40px}
-@media(max-width:1100px){.kgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:900px){.pgrid{grid-template-columns:1fr}.nav{display:none}}
-@media(max-width:600px){.top-in{padding:12px 16px;gap:14px}.brand img{height:28px}.search kbd{display:none}.search input{padding-right:14px}main{padding:36px 16px 60px}.kgrid{grid-template-columns:1fr}.pcard{padding:20px}}
-</style></head>
-<body>
-<span class="glow g1"></span><span class="glow g2"></span>
-<header class="top"><div class="top-in">
-  <a class="brand" href="./index.html"><img src="${LOGO_URI}" alt="E3 Digital"/></a>
-  <label class="search">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input id="q" type="search" placeholder="Buscar deck, playbook, curso..." autocomplete="off" aria-label="Buscar"/>
-    <kbd id="kbd">⌘K</kbd>
-  </label>
-  <nav class="nav"><a href="#conhecimento">Conhecimento</a><a href="#produtos">Produtos</a></nav>
-</div></header>
-<main>
-  <section class="results hide" id="results" aria-live="polite"></section>
-  <section class="hero">
-    <h1>Hub <span>E3</span></h1>
-    <p>Tudo o que o time usa com o cliente — da proposta à consultoria — em um só lugar.</p>
-  </section>
+/* Cursos e links mostrados direto na Biblioteca (as páginas completas continuam em /cursos e /links-uteis). */
+const CURSOS = [
+  { label: "Comercial Interno", sub: "Playlist · YouTube", kind: "video", href: "https://www.youtube.com/playlist?list=PLRV3PR6X9tE0" },
+  { label: "Apresentação do Minutta CRM", sub: "Playlist · YouTube", kind: "video", href: "https://www.youtube.com/playlist?list=PLCPZCnpqB0nA" },
+  { label: "Plataformas de curso", sub: "Meta Ads, Google Ads e ClickUp", kind: "course", href: "./cursos/index.html" },
+];
+const LINKS = [
+  { label: "Formulário de LP", sub: "ClickUp Forms · landing page", kind: "form", href: "https://forms.clickup.com/9007045289/f/8cdt6n9-167933/AR1UUZG78VP57CRJTQ" },
+  { label: "Formulário de CRM", sub: "Abertura de chamado · CRM", kind: "form", href: "https://aberturadechamado-21969.web.app" },
+];
+const TESES = discover(distRoot, "tese-", "", "folder").map((t) => ({ ...t, slug: t.href.split("/")[1] }))
+  .sort((x, y) => x.title.localeCompare(y.title, "pt-BR", { ignorePunctuation: true }));
+writeFileSync(join(distRoot, "index.html"), hubHTML({ LOGO_URI, HUB_ICONS, HUB_SEARCH_JS, PRODUCTS, COMERCIAL, COMERCIAL_KNOW,
+  ACADEMIA, TRILHAS, GUIAS, TESES, MODULOS: ACADEMIA_MODULOS, CURSOS, LINKS }), "utf8");
 
-  <section class="sec" id="conhecimento">
-    <div class="sec-h"><h2>Conhecimento</h2><p>Capacitação interna e teses estratégicas · uso interno</p></div>
-    <div class="kgrid">
-      ${KNOWLEDGE.map(knowCard).join("\n      ")}
-    </div>
-  </section>
-
-  <section class="sec" id="produtos">
-    <div class="sec-h"><h2>Produtos</h2><p>Materiais de cada produto, do onboarding à entrega</p></div>
-    <div class="pills" role="tablist">
-      <button class="pill on" data-f="all">Todos</button>
-      ${PRODUCTS.map((p) => `<button class="pill" data-f="${p.id}">${esc(p.name)}</button>`).join("\n      ")}
-    </div>
-    <div class="pgrid">
-    ${PRODUCTS.map(prodCard).join("\n    ")}
-    </div>
-  </section>
-</main>
-<footer>E3 Digital · o hub de marketing e vendas para advogados</footer>
-<script>
-${HUB_SEARCH_JS}
-</script>
-</body></html>`;
-writeFileSync(join(distRoot, "index.html"), menuHTML, "utf8");
-
-/* Índice de busca de texto completo: só o que é acessível a partir do Hub
-   (ofertas, conhecimento, teses e trilhas). Propostas e offboardings não entram. */
+/* Índice de busca de texto completo: tudo o que é acessível a partir do Hub
+   (academia, produtos, comercial, biblioteca, teses e trilhas). */
 const searchEntries = [
   ...PRODUCTS.flatMap((p) => p.links.map((l) => ({ title: l.label, sub: l.sub, group: p.name, kind: l.kind, href: l.href }))),
-  ...KNOWLEDGE.map((k) => ({ title: k.label, sub: k.sub, group: "Conhecimento", kind: k.kind, href: k.href,
+  { title: ACADEMIA.label, sub: "Integração · 8 módulos", group: "Comece aqui", kind: ACADEMIA.kind, href: ACADEMIA.href },
+  ...TRILHAS.map((k) => ({ title: k.label, sub: k.sub, group: "Comece aqui", kind: k.kind, href: k.href })),
+  ...[...COMERCIAL, ...COMERCIAL_KNOW].map((k) => ({ title: k.label, sub: k.sub, group: "Comercial", kind: k.kind, href: k.href })),
+  ...KNOWLEDGE.map((k) => ({ title: k.label, sub: k.sub, group: "Biblioteca", kind: k.kind, href: k.href,
     crawl: !["./trilhas/index.html", "./materiais-pdf/index.html"].includes(k.href) })),
   ...GUIAS.map((g) => ({ title: g.label, sub: g.sub, group: "Cursos", kind: "doc",
     href: `./cursos/${g.file}`, hashPrefix: "#page=",
